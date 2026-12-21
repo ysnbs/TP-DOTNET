@@ -14,5 +14,5 @@ dotnet run --launch-profile http                                 # http://localh
 
 Les bases `app.db`, `rental.db` et `identity.db` sont créées par les migrations au démarrage ; les rôles Admin/Customer et le compte `admin@movierental.local` sont créés automatiquement.
 
-- Compte rendu : `../compterendutp4.pdf` (source : `docs/COMPTE_RENDU.md`, génération : `python docs/scripts/build_pdf.py ../compterendutp4.pdf`)
+- Compte rendu : `../Compte_Rendu_TP4.pdf` (source : `docs/COMPTE_RENDU.md`, génération : `python docs/scripts/build_pdf.py ../Compte_Rendu_TP4.pdf`)
 - Scénario de la partie III : `ADMIN_PASSWORD=... python docs/scripts/scenario_screens.py`
