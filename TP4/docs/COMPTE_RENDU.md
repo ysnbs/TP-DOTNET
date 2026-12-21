@@ -249,8 +249,8 @@ Fin de la démonstration : le film est remis à disposition.
 **Après correction** (commit « Q11 ») :
 
 ```
-[Q11] client A (alice1797879461@test.com) a créé la location n°3
-[Q11] client B (bob1797879461@test.com) GET /Rental/Details/3 : HTTP 404, client affiché : (rien)
+[Q11] client A (alice1797879858@test.com) a créé la location n°2
+[Q11] client B (bob1797879858@test.com) GET /Rental/Details/2 : HTTP 404, client affiché : (rien)
 ```
 
 ![Q11 après correction : 404](screens/Q11_apres_correction.png)
@@ -266,31 +266,18 @@ Fin de la démonstration : le film est remis à disposition.
 
 ```sql
 .param set @__genreId_0 '3F2B8C4E-5A1D-4E7B-9C60-1D2E3F4A5B6C'
-
 .param set @__p_2 2
-
 .param set @__p_1 4
 
-
-
 SELECT "t"."Id", "t"."GenreId", "t"."IsAvailable", "t"."Name", "g"."Id", "g"."Name"
-
 FROM (
-
     SELECT "m"."Id", "m"."GenreId", "m"."IsAvailable", "m"."Name"
-
     FROM "Movies" AS "m"
-
     WHERE "m"."IsAvailable" AND "m"."GenreId" = @__genreId_0
-
     ORDER BY "m"."Name"
-
     LIMIT @__p_2 OFFSET @__p_1
-
 ) AS "t"
-
 LEFT JOIN "Genres" AS "g" ON "t"."GenreId" = "g"."Id"
-
 ORDER BY "t"."Name"
 ```
 
@@ -305,9 +292,7 @@ _movies.Query().Include(m => m.Genre).ToList()   // exécution immédiate
 
 ```sql
 SELECT "m"."Id", "m"."GenreId", "m"."IsAvailable", "m"."Name", "g"."Id", "g"."Name"
-
 FROM "Movies" AS "m"
-
 LEFT JOIN "Genres" AS "g" ON "m"."GenreId" = "g"."Id"
 ```
 
@@ -399,12 +384,12 @@ Trace obtenue (une ligne par scénario, script Playwright `docs/scripts/scenario
 ```
 [1] GET /Movie (anonyme) -> HTTP 200, lien 'Mes locations' visible : False
 [2] GET /Rental/MesLocations (anonyme) -> HTTP 302 Location: http://localhost:5056/Identity/Account/Login?ReturnUrl=%2FRental%2FMesLocations ; page finale : http://localhost:5056/Identity/Account/Login?ReturnUrl=%2FRental%2FMesLocations
-[3] POST /Identity/Account/Register (client1797879359@test.com, ville=Sfax) -> page finale : http://localhost:5056/, connecté : True
+[3] POST /Identity/Account/Register (client1797879840@test.com, ville=Sfax) -> page finale : http://localhost:5056/, connecté : True
 [4] POST /Rental/Louer/1 -> redirigé vers Mes locations, film 1 encore louable : False
 [5] POST /Rental/Louer/1 (deuxième fois) -> page finale : http://localhost:5056/Movie/Details/1, message : Ce film est déjà loué : il n'est plus disponible.
 [6] GET /Genre/Create (client) -> HTTP 302 Location: http://localhost:5056/Identity/Account/AccessDenied?ReturnUrl=%2FGenre%2FCreate ; page finale : http://localhost:5056/Identity/Account/AccessDenied?ReturnUrl=%2FGenre%2FCreate
-[7] POST /Genre/Create ('Documentaire 9378', admin) -> page finale : http://localhost:5056/Genre, genre listé : True
-[8] GET /UserManagement (admin) -> HTTP 200, client1797879359@test.com listé : True, ville Sfax affichée : True
+[7] POST /Genre/Create ('Documentaire 9856', admin) -> page finale : http://localhost:5056/Genre, genre listé : True
+[8] GET /UserManagement (admin) -> HTTP 200, client1797879840@test.com listé : True, ville Sfax affichée : True
 ```
 
 Le client du scénario 3 a reçu le Customer n°3 dès l'inscription (colonne « Client n° » de la capture 8).

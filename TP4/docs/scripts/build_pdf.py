@@ -17,16 +17,20 @@ css = """
 @page { size: A4; margin: 16mm 14mm; }
 body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1f2328; }
 h1 { font-size: 20pt; border-bottom: 2px solid #2c3e50; padding-bottom: 6px; }
-h2 { font-size: 15pt; color: #2c3e50; margin-top: 22px; border-bottom: 1px solid #ddd; padding-bottom: 3px; }
+h2 { font-size: 15pt; color: #2c3e50; margin-top: 22px; border-bottom: 1px solid #ddd; padding-bottom: 3px; break-after: avoid; }
 h3 { font-size: 12pt; margin-top: 16px; break-after: avoid; }
-table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.5pt; break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.5pt; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
 th, td { border: 1px solid #cfd4da; padding: 5px 7px; vertical-align: top; text-align: left; }
 th { background: #2c3e50; color: #fff; }
 code { font-family: Consolas, monospace; font-size: 9pt; background: #f2f4f6; padding: 0 3px; border-radius: 3px; }
-pre { background: #f6f8fa; border: 1px solid #e1e4e8; padding: 8px 10px; white-space: pre-wrap; word-break: break-word; break-inside: avoid; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; padding: 8px 10px; white-space: pre-wrap; word-break: break-word; }
 pre code { background: none; padding: 0; font-size: 8.5pt; }
-img { max-width: 100%; max-height: 120mm; border: 1px solid #ccc; display: block; margin: 6px auto; break-inside: avoid; }
+img { max-width: 92%; max-height: 105mm; border: 1px solid #ccc; display: block; margin: 6px auto; break-inside: avoid; }
 hr { border: 0; border-top: 1px solid #ddd; }
+p, li { orphans: 3; widows: 3; }
+h3 + p, h2 + p { break-before: avoid; }
 """
 html = f"<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><style>{css}</style></head><body>{body}</body></html>"
 tmp = DOCS / "_report.html"

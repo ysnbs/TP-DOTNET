@@ -86,6 +86,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// Visible body for 404/403 responses without one (e.g. Rental/Details of another customer, Q11).
+app.UseStatusCodePages();
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
