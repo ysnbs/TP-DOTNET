@@ -1,0 +1,7 @@
+SQL exécuté par EF Core (log Development) lors d'une location, grâce à [ConcurrencyCheck] sur Movie.IsAvailable :
+
+UPDATE "Movies" SET "IsAvailable" = @p0
+WHERE "Id" = @p1 AND "IsAvailable" = @p2
+RETURNING 1;
+
+(@p0 = false, @p1 = id du film, @p2 = valeur d'origine lue = true)

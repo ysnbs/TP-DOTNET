@@ -59,6 +59,7 @@ namespace ASPCoreFirstApp.Migrations.Catalog
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("IsAvailable")
+                        .IsConcurrencyToken()
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")

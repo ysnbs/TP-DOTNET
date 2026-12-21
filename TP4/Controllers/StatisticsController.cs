@@ -1,10 +1,13 @@
 using ASPCoreFirstApp.Services;
 using ASPCoreFirstApp.ViewModels;
+using ASPCoreFirstApp.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ASPCoreFirstApp.Controllers;
 
 /// <summary>Shows the I.5 queries and the SQL of query n°4 (with and without an early ToList).</summary>
+[Authorize(Roles = Roles.Admin)]
 public class StatisticsController : Controller
 {
     private static readonly Guid SciFi = Guid.Parse("3f2b8c4e-5a1d-4e7b-9c60-1d2e3f4a5b6c");
@@ -34,4 +37,9 @@ public class StatisticsController : Controller
         };
         return View(vm);
     }
+
+    // Q10: deterministic replay of two simultaneous rentals (two DbContexts).
+    public async Task<IActionResult> Concurrency(int movieId = 5) =>
+        Content(string.Join(Environment.NewLine, await _rentalService.SimulateConcurrentRentalAsync(movieId)),
+            "text/plain; charset=utf-8");
 }

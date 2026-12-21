@@ -20,34 +20,35 @@
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Movies</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" asp-area="" asp-controller="Movie" asp-action="Index">All movies</a></li>
-                            <li><a class="dropdown-item" asp-area="" asp-controller="Movie" asp-action="Search">Search</a></li>
-                            <li><a class="dropdown-item" asp-area="" asp-controller="Movie" asp-action="Create">Add a movie</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Customers</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" asp-area="" asp-controller="Customer" asp-action="Index">All customers</a></li>
-                            <li><a class="dropdown-item" asp-area="" asp-controller="Customer" asp-action="Create">Add a customer</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Genres</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" asp-area="" asp-controller="Genre" asp-action="Index">All genres</a></li>
-                            <li><a class="dropdown-item" asp-area="" asp-controller="Genre" asp-action="Create">Add a genre</a></li>
-                        </ul>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Movie" asp-action="Index">Catalogue</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Statistics" asp-action="Index">Statistics</a>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Movie" asp-action="Search">Recherche</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Genre" asp-action="Index">Genres</a>
+                    </li>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" id="nav-mes-locations" asp-area="" asp-controller="Rental" asp-action="MesLocations">Mes locations</a>
+                        </li>
+                    }
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Administration</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Movie" asp-action="Create">Ajouter un film</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Genre" asp-action="Create">Ajouter un genre</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Customer" asp-action="Index">Clients</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="UserManagement" asp-action="Index">Utilisateurs</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Statistics" asp-action="Index">Statistiques</a></li>
+                            </ul>
+                        </li>
+                    }
                 </ul>
+                <partial name="_LoginPartial" />
             </div>
         </div>
     </nav>

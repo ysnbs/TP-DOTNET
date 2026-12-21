@@ -2,11 +2,14 @@
 
 <div style="width: 75%; margin: 40px auto; font-family: Arial, sans-serif;">
     <h2>Liste des Films</h2>
+    @if (User.IsInRole("Admin"))
+    {
     <p>
         <a asp-action="Create" style="padding: 8px 14px; background-color: #27ae60; color: white; text-decoration: none; border-radius: 4px;">
             + Ajouter un Film
         </a>
     </p>
+    }
 
     <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
         <thead>
@@ -33,9 +36,9 @@
             <td style="padding: 12px;">@(item.Genre?.Name ?? "—")</td>
             <td style="padding: 12px;">@(item.IsAvailable ? "✅ Disponible" : "❌ Loué")</td>
             <td style="padding: 12px;">
-                <a asp-action="Edit" asp-route-id="@item.Id" style="color: #2980b9; margin-right: 10px;">Edit</a>
+                @if (User.IsInRole("Admin")) { <a asp-action="Edit" asp-route-id="@item.Id" style="color: #2980b9; margin-right: 10px;">Edit</a> }
                 <a asp-action="Details" asp-route-id="@item.Id" style="color: #16a085; margin-right: 10px;">Details</a>
-                <a asp-action="Delete" asp-route-id="@item.Id" style="color: #c0392b;">Delete</a>
+                @if (User.IsInRole("Admin")) { <a asp-action="Delete" asp-route-id="@item.Id" style="color: #c0392b;">Delete</a> }
             </td>
         </tr>
         }

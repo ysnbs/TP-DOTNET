@@ -1,6 +1,8 @@
 using ASPCoreFirstApp.Models;
 using ASPCoreFirstApp.Services;
 using ASPCoreFirstApp.ViewModels;
+using ASPCoreFirstApp.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
@@ -24,6 +26,7 @@ public class MovieController : Controller
         _logger = logger;
     }
 
+    [AllowAnonymous]
     public async Task<IActionResult> Index(string? sortOrder, int page = 1)
     {
         ViewBag.CurrentSort = sortOrder;
@@ -37,6 +40,7 @@ public class MovieController : Controller
         return View(result.Items);
     }
 
+    [AllowAnonymous]
     public async Task<IActionResult> Search(string? keyword, Guid? genreId, bool onlyAvailable = false)
     {
         ViewBag.Keyword = keyword;
@@ -45,6 +49,7 @@ public class MovieController : Controller
         return View(await _movieService.SearchAsync(keyword, genreId, onlyAvailable));
     }
 
+    [AllowAnonymous]
     public async Task<IActionResult> Details(int id)
     {
         var movie = await _movieService.GetDetailsAsync(id);
@@ -64,12 +69,14 @@ public class MovieController : Controller
         return View(vm);
     }
 
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Create()
     {
         await LoadGenresAsync();
         return View();
     }
 
+    [Authorize(Roles = Roles.Admin)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Movie movie)
@@ -84,6 +91,7 @@ public class MovieController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Edit(int id)
     {
         var movie = await _movieService.GetForEditAsync(id);
@@ -92,6 +100,7 @@ public class MovieController : Controller
         return View(movie);
     }
 
+    [Authorize(Roles = Roles.Admin)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, Movie movie)
@@ -114,6 +123,7 @@ public class MovieController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = Roles.Admin)]
     public async Task<IActionResult> Delete(int id)
     {
         var movie = await _movieService.GetDetailsAsync(id);
@@ -121,6 +131,7 @@ public class MovieController : Controller
         return View(movie);
     }
 
+    [Authorize(Roles = Roles.Admin)]
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
@@ -129,6 +140,7 @@ public class MovieController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> AddReview(int movieId, string author, int rating, string? comment, string? tags,

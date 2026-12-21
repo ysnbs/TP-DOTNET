@@ -1,0 +1,23 @@
+@model List<ASPCoreFirstApp.Controllers.UserListItemVm>
+@{ ViewData["Title"] = "Utilisateurs"; }
+
+<div style="width: 60%; margin: 40px auto; font-family: Arial, sans-serif;">
+    <h2>Utilisateurs</h2>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+        <tr style="background-color: #2c3e50; color: white; text-align: left;">
+            <th style="padding: 10px;">E-mail</th><th style="padding: 10px;">Ville</th><th style="padding: 10px;">Client n°</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var u in Model)
+        {
+            <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 10px;">@u.Email</td>
+                <td style="padding: 10px;">@(u.City ?? "—")</td>
+                <td style="padding: 10px;">@(u.CustomerId?.ToString() ?? "—")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

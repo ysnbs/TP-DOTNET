@@ -2,6 +2,7 @@ using ASPCoreFirstApp.Data;
 using ASPCoreFirstApp.Models;
 using ASPCoreFirstApp.Repositories;
 using ASPCoreFirstApp.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using MongoDB.Driver;
 
@@ -14,6 +15,26 @@ builder.Services.AddDbContext<CatalogDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddDbContext<RentalDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection2")));
+
+// ---------- Identity: third, dedicated context (Q6) ----------
+builder.Services.AddDbContext<AppIdentityDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("IdentityConnection")));
+
+builder.Services.AddDefaultIdentity<ApplicationUser>(o => o.SignIn.RequireConfirmedAccount = false)
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<AppIdentityDbContext>();
+
+builder.Services.Configure<IdentityOptions>(o =>
+{
+    o.Password.RequiredLength = 8;
+    o.Password.RequireDigit = true;
+    o.Password.RequireUppercase = true;
+    o.Password.RequireLowercase = true;
+    o.Password.RequireNonAlphanumeric = false;
+    o.User.RequireUniqueEmail = true;
+});
+
+builder.Services.AddRazorPages();
 
 // ---------- MongoDB (reviews, TP3) ----------
 builder.Services.AddSingleton<IMongoClient>(_ =>
@@ -49,11 +70,14 @@ builder.Services.AddScoped<IReviewService, ReviewService>();
 
 var app = builder.Build();
 
-// Apply migrations at startup (creates app.db and rental.db on first run).
+// Apply migrations at startup (creates app.db, rental.db and identity.db on first run), then seed roles + admin.
 using (var scope = app.Services.CreateScope())
 {
-    await scope.ServiceProvider.GetRequiredService<CatalogDbContext>().Database.MigrateAsync();
-    await scope.ServiceProvider.GetRequiredService<RentalDbContext>().Database.MigrateAsync();
+    var sp = scope.ServiceProvider;
+    await sp.GetRequiredService<CatalogDbContext>().Database.MigrateAsync();
+    await sp.GetRequiredService<RentalDbContext>().Database.MigrateAsync();
+    await sp.GetRequiredService<AppIdentityDbContext>().Database.MigrateAsync();
+    await IdentitySeeder.SeedAsync(sp, app.Configuration, app.Logger);
 }
 
 if (!app.Environment.IsDevelopment())
@@ -65,8 +89,13 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+
+// Order matters (Q7): authentication builds HttpContext.User from the cookie,
+// then authorization evaluates [Authorize] against that User.
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}");
+app.MapRazorPages();
 
 app.Run();

@@ -1,0 +1,36 @@
+@model List<ASPCoreFirstApp.ViewModels.RentalHistoryItemVm>
+@{ ViewData["Title"] = "Mes locations"; }
+
+<div style="width: 60%; margin: 40px auto; font-family: Arial, sans-serif;">
+    <h2>Mes locations</h2>
+    @if (TempData["Success"] != null)
+    {
+        <div id="rent-success" style="padding: 10px; background-color: #d4edda; color: #155724; border-radius: 4px; margin-bottom: 15px;">@TempData["Success"]</div>
+    }
+    @if (Model.Count == 0)
+    {
+        <p>Vous n'avez encore loué aucun film.</p>
+    }
+    else
+    {
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+            <tr style="background-color: #2c3e50; color: white; text-align: left;">
+                <th style="padding: 10px;">N°</th><th style="padding: 10px;">Film</th><th style="padding: 10px;">Date</th><th style="padding: 10px;"></th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var r in Model)
+            {
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 10px;">@r.RentalId</td>
+                    <td style="padding: 10px;">@r.MovieTitle</td>
+                    <td style="padding: 10px;">@r.RentedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                    <td style="padding: 10px;"><a asp-action="Details" asp-route-id="@r.RentalId">Détails</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+    <p style="margin-top: 15px;"><a asp-controller="Movie" asp-action="Index">← Catalogue</a></p>
+</div>

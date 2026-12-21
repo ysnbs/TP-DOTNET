@@ -1,9 +1,12 @@
 using ASPCoreFirstApp.Models;
 using ASPCoreFirstApp.Services;
+using ASPCoreFirstApp.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ASPCoreFirstApp.Controllers;
 
+[Authorize(Roles = Roles.Admin)]
 public class CustomerController : Controller
 {
     private readonly ICustomerService _customerService;

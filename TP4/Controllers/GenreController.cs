@@ -1,9 +1,12 @@
 using ASPCoreFirstApp.Models;
 using ASPCoreFirstApp.Services;
+using ASPCoreFirstApp.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ASPCoreFirstApp.Controllers;
 
+[Authorize(Roles = Roles.Admin)]
 public class GenreController : Controller
 {
     private readonly IGenreService _genreService;
@@ -15,6 +18,7 @@ public class GenreController : Controller
         _movieService = movieService;
     }
 
+    [AllowAnonymous]
     public async Task<IActionResult> Index()
     {
         ViewBag.Counts = (await _movieService.GetMovieCountByGenreAsync())
@@ -22,6 +26,7 @@ public class GenreController : Controller
         return View(await _genreService.GetAllAsync());
     }
 
+    [AllowAnonymous]
     public async Task<IActionResult> Movies(Guid id)
     {
         var genre = await _genreService.GetByIdAsync(id);
