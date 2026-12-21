@@ -1,0 +1,7 @@
+Program.cs (temporaire) : builder.Services.AddSingleton<IMovieService, MovieService>();
+$ ASPNETCORE_ENVIRONMENT=Development dotnet run
+
+Unhandled exception. System.AggregateException: Some services are not able to be constructed
+ (Error while validating the service descriptor 'ServiceType: ASPCoreFirstApp.Services.IMovieService Lifetime: Singleton ImplementationType: ASPCoreFirstApp.Services.MovieService':
+  Cannot consume scoped service 'ASPCoreFirstApp.Repositories.IMovieRepository' from singleton 'ASPCoreFirstApp.Services.IMovieService'.)
+ ---> System.InvalidOperationException: Cannot consume scoped service 'ASPCoreFirstApp.Repositories.IMovieRepository' from singleton 'ASPCoreFirstApp.Services.IMovieService'.

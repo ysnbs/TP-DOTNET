@@ -1,0 +1,33 @@
+@model List<ASPCoreFirstApp.ViewModels.MovieListItemVm>
+@{ ViewData["Title"] = "Recherche"; }
+
+<div style="width: 70%; margin: 40px auto; font-family: Arial, sans-serif;">
+    <h2>Rechercher un film</h2>
+    <form asp-action="Search" method="get" style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;">
+        <input type="text" name="keyword" value="@ViewBag.Keyword" placeholder="Mot-clé" style="padding: 6px;" />
+        <select name="genreId" asp-items="ViewBag.Genres" style="padding: 6px;">
+            <option value="">-- Tous les genres --</option>
+        </select>
+        <label><input type="checkbox" name="onlyAvailable" value="true" @(ViewBag.OnlyAvailable == true ? "checked" : "") /> Disponibles uniquement</label>
+        <button type="submit" style="padding: 6px 14px; background-color: #2980b9; color: white; border: none; border-radius: 4px;">Chercher</button>
+    </form>
+
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+        <tr style="background-color: #2c3e50; color: white; text-align: left;">
+            <th style="padding: 10px;">Titre</th><th style="padding: 10px;">Genre</th><th style="padding: 10px;">Disponibilité</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var m in Model)
+        {
+            <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 10px;"><a asp-action="Details" asp-route-id="@m.Id">@m.Name</a></td>
+                <td style="padding: 10px;">@m.GenreName</td>
+                <td style="padding: 10px;">@(m.IsAvailable ? "Disponible" : "Loué")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <p style="margin-top: 10px; color: #777;">@Model.Count résultat(s)</p>
+</div>

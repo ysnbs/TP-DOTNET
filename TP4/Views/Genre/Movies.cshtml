@@ -1,0 +1,17 @@
+@model List<ASPCoreFirstApp.Models.Movie>
+@{ ViewData["Title"] = "Films du genre"; }
+
+<div style="width: 60%; margin: 40px auto; font-family: Arial, sans-serif;">
+    <h2>Films du genre @ViewBag.GenreName</h2>
+    @if (Model.Count == 0)
+    {
+        <p>Aucun film dans ce genre.</p>
+    }
+    <ul>
+        @foreach (var m in Model)
+        {
+            <li><a asp-controller="Movie" asp-action="Details" asp-route-id="@m.Id">@m.Name</a> — @(m.IsAvailable ? "Disponible" : "Loué")</li>
+        }
+    </ul>
+    <a asp-action="Index">← Retour aux genres</a>
+</div>

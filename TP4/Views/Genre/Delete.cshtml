@@ -1,0 +1,19 @@
+@model ASPCoreFirstApp.Models.Genre
+@{ ViewData["Title"] = "Supprimer un genre"; }
+
+<div style="width: 40%; margin: 40px auto; font-family: Arial, sans-serif;">
+    <h2>Supprimer le genre « @Model.Name » ?</h2>
+    @if (ViewBag.CanDelete == true)
+    {
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" style="padding: 8px 16px; background-color: #c0392b; color: white; border: none; border-radius: 4px;">Supprimer</button>
+            <a asp-action="Index" style="margin-left: 10px;">Annuler</a>
+        </form>
+    }
+    else
+    {
+        <p style="color: #c0392b;">Ce genre contient des films : il ne peut pas être supprimé.</p>
+        <a asp-action="Index">Retour à la liste</a>
+    }
+</div>

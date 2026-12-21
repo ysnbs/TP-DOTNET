@@ -1,0 +1,6 @@
+$ dotnet run   (registration: AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>)), ctor GenericRepository<T>(DbContext context))
+
+Unhandled exception. System.InvalidOperationException: Unable to resolve service for type 'Microsoft.EntityFrameworkCore.DbContext' while attempting to activate 'ASPCoreFirstApp.Repositories.GenericRepository`1[ASPCoreFirstApp.Models.Movie]'.
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateArgumentCallSites(...)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateOpenGeneric(...)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)

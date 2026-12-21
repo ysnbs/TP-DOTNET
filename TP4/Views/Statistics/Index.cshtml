@@ -1,0 +1,25 @@
+@model ASPCoreFirstApp.ViewModels.StatisticsVm
+@{ ViewData["Title"] = "Statistiques"; }
+
+<div style="width: 80%; margin: 40px auto; font-family: Arial, sans-serif;">
+    <h2>Statistiques (requêtes LINQ I.5)</h2>
+
+    <h4>6. Nombre de films par genre</h4>
+    <ul>@foreach (var g in Model.MoviesPerGenre) { <li>@g.GenreName : @g.Count</li> }</ul>
+
+    <h4>10. Films les plus loués</h4>
+    @if (Model.MostRented.Count == 0) { <p>Aucune location.</p> }
+    <ul>@foreach (var m in Model.MostRented) { <li>@m.Title : @m.RentalCount location(s)</li> }</ul>
+
+    <h4>11. Films jamais loués</h4>
+    <ul>@foreach (var m in Model.NeverRented) { <li>@m.Name (@m.GenreName)</li> }</ul>
+
+    <h4>12. Moyenne de locations par client</h4>
+    <p>@Model.AverageRentalsPerCustomer.ToString("0.00")</p>
+
+    <h4>SQL de la requête n°4 (exécution différée, Skip/Take traduits)</h4>
+    <pre style="background: #f4f4f4; padding: 12px; white-space: pre-wrap;">@Model.PagedQuerySql</pre>
+
+    <h4>SQL réellement envoyé avec ToList() placé trop tôt</h4>
+    <pre style="background: #f4f4f4; padding: 12px; white-space: pre-wrap;">@Model.EarlyToListSql</pre>
+</div>
