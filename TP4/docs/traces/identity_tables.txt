@@ -1,0 +1,37 @@
+Tables Identity (identity.db) :
+  AspNetRoleClaims
+  AspNetRoles
+  AspNetUserClaims
+  AspNetUserLogins
+  AspNetUserRoles
+  AspNetUserTokens
+  AspNetUsers
+
+Colonnes de AspNetUsers :
+  Id TEXT
+  City TEXT
+  CustomerId INTEGER
+  UserName TEXT
+  NormalizedUserName TEXT
+  Email TEXT
+  NormalizedEmail TEXT
+  EmailConfirmed INTEGER
+  PasswordHash TEXT
+  SecurityStamp TEXT
+  ConcurrencyStamp TEXT
+  PhoneNumber TEXT
+  PhoneNumberConfirmed INTEGER
+  TwoFactorEnabled INTEGER
+  LockoutEnd TEXT
+  LockoutEnabled INTEGER
+  AccessFailedCount INTEGER
+
+Extrait AspNetUsers (Email, City, CustomerId) :
+  ('admin@movierental.local', 'Tunis', None)
+  ('alice1797879404@test.com', 'Sousse', 4)
+  ('alice1797879461@test.com', 'Sousse', 6)
+  ('bob1797879404@test.com', 'Bizerte', 5)
+
+Rôles (nom, nb utilisateurs) :
+  ('Admin', 1)
+  ('Customer', 6)

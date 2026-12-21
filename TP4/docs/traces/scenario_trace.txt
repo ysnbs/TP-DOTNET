@@ -1,0 +1,8 @@
+[1] GET /Movie (anonyme) -> HTTP 200, lien 'Mes locations' visible : False
+[2] GET /Rental/MesLocations (anonyme) -> HTTP 302 Location: http://localhost:5056/Identity/Account/Login?ReturnUrl=%2FRental%2FMesLocations ; page finale : http://localhost:5056/Identity/Account/Login?ReturnUrl=%2FRental%2FMesLocations
+[3] POST /Identity/Account/Register (client1797879359@test.com, ville=Sfax) -> page finale : http://localhost:5056/, connecté : True
+[4] POST /Rental/Louer/1 -> redirigé vers Mes locations, film 1 encore louable : False
+[5] POST /Rental/Louer/1 (deuxième fois) -> page finale : http://localhost:5056/Movie/Details/1, message : Ce film est déjà loué : il n'est plus disponible.
+[6] GET /Genre/Create (client) -> HTTP 302 Location: http://localhost:5056/Identity/Account/AccessDenied?ReturnUrl=%2FGenre%2FCreate ; page finale : http://localhost:5056/Identity/Account/AccessDenied?ReturnUrl=%2FGenre%2FCreate
+[7] POST /Genre/Create ('Documentaire 9378', admin) -> page finale : http://localhost:5056/Genre, genre listé : True
+[8] GET /UserManagement (admin) -> HTTP 200, client1797879359@test.com listé : True, ville Sfax affichée : True

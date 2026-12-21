@@ -1,0 +1,4 @@
+Q8 - création paresseuse : CustomerId de bob1797879404@test.com remis à NULL dans identity.db
+Location par ce client : succès = True, page finale = http://localhost:5056/Rental/MesLocations
+CustomerId après la location : 9
+Log : Customer 9 created lazily for user f8fe04c7-2e2a-4870-8420-213e257febdd

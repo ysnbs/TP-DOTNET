@@ -1,0 +1,12 @@
+[Q9] anonyme GET /Genre/Create : HTTP 302 -> Location: http://localhost:5056/Identity/Account/Login?ReturnUrl=%2FGenre%2FCreate
+[Q11] client A (alice1797879461@test.com) a créé la location n°3
+[Q9] client GET /Genre/Create : HTTP 302 -> Location: http://localhost:5056/Identity/Account/AccessDenied?ReturnUrl=%2FGenre%2FCreate
+[Q11] client B (bob1797879461@test.com) GET /Rental/Details/3 : HTTP 404, client affiché : (rien)
+[Q10] GET /Statistics/Concurrency?movieId=5 :
+      t1  Client A lit le film 5 : IsAvailable = True
+      t2  Client B lit le film 5 : IsAvailable = True
+      t3  Client A : UPDATE Movies SET IsAvailable = 0 WHERE Id = @id AND IsAvailable = 1 -> 1 ligne, location acceptée
+      t4  Client B : même UPDATE -> 0 ligne -> DbUpdateConcurrencyException
+          The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded.
+          Réponse au client B : « Ce film vient d'être loué par un autre client. » (aucune location créée)
+      Fin de la démonstration : le film est remis à disposition.

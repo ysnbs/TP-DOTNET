@@ -1,0 +1,7 @@
+Program.cs (temporaire) : app.UseAuthorization(); puis app.UseAuthentication();
+
+Connexion admin : page finale http://localhost:5056/ ; barre de navigation : admin@movierental.local (Admin)
+GET /UserManagement (cookie admin présent) : HTTP 302 -> Location: http://localhost:5056/Identity/Account/Login?ReturnUrl=%2FUserManagement
+GET /Rental/MesLocations (cookie admin présent) : HTTP 302 -> Location: http://localhost:5056/Identity/Account/Login?ReturnUrl=%2FRental%2FMesLocations
+GET /Movie (cookie admin présent) : HTTP 200
+Navigation vers /UserManagement : page finale http://localhost:5056/Identity/Account/Login?ReturnUrl=%2FUserManagement
