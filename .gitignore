@@ -1,0 +1,15 @@
+# Build output
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+*.user
+
+# TP4 databases are recreated by migrations at startup
+TP4/*.db
+TP4/*.db-shm
+TP4/*.db-wal
+
+# Secrets
+secrets.json
+.env
