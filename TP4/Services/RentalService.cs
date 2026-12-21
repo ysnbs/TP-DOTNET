@@ -21,7 +21,9 @@ public interface IRentalService
     // II.5: the connected user
     Task<RentResult> RentForUserAsync(string userId, int movieId);
     Task<List<RentalHistoryItemVm>> GetForUserAsync(string userId);
-    Task<RentalDetailsVm?> GetDetailsAsync(int rentalId);
+    /// <summary>Q11: returns the rental only if it belongs to the user (null otherwise).</summary>
+    Task<RentalDetailsVm?> GetDetailsForUserAsync(int rentalId, string userId);
+    Task<RentalDetailsVm?> GetDetailsForCustomerAsync(int rentalId, int customerId);
 
     /// <summary>Q10: replays two simultaneous rentals of the same movie with two DbContexts.</summary>
     Task<List<string>> SimulateConcurrentRentalAsync(int movieId);
@@ -220,10 +222,20 @@ public class RentalService : IRentalService
         return await GetRentalHistoryAsync(customerId);
     }
 
-    public async Task<RentalDetailsVm?> GetDetailsAsync(int rentalId)
+    public async Task<RentalDetailsVm?> GetDetailsForUserAsync(int rentalId, string userId)
+    {
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user?.CustomerId is not int customerId)
+            return null;
+        return await GetDetailsForCustomerAsync(rentalId, customerId);
+    }
+
+    // Q11 fix (IDOR): the ownership condition is part of the query itself, so a rental of
+    // another customer is indistinguishable from a rental that does not exist (404).
+    public async Task<RentalDetailsVm?> GetDetailsForCustomerAsync(int rentalId, int customerId)
     {
         var rental = await _rentals.Query().AsNoTracking()
-            .Where(r => r.Id == rentalId)
+            .Where(r => r.Id == rentalId && r.CustomerId == customerId)
             .Select(r => new RentalDetailsVm
             {
                 RentalId = r.Id,

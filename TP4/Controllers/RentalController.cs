@@ -41,10 +41,11 @@ public class RentalController : Controller
         return View(await _rentalService.GetForUserAsync(userId));
     }
 
-    // Q11 (vulnerable version): any authenticated user can read any rental by changing the id.
+    // Q11: ownership is checked in the service; another customer's rental gives 404.
     public async Task<IActionResult> Details(int id)
     {
-        var rental = await _rentalService.GetDetailsAsync(id);
+        var userId = _userManager.GetUserId(User)!;
+        var rental = await _rentalService.GetDetailsForUserAsync(id, userId);
         return rental == null ? NotFound() : View(rental);
     }
 }
